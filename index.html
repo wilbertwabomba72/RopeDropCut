@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rope Drop Cut</title>
+  <meta name="description" content="Rope Drop Cut is a casual physics puzzle game. Cut ropes, drop objects, avoid hazards, and solve 50 gravity-based levels.">
+  <style>
+    :root {
+      color-scheme: light;
+      --sky: #98d3ee;
+      --mint: #c7dcbf;
+      --sun: #f1df7c;
+      --blue: #4499d7;
+      --orange: #f49a2a;
+      --green: #78b869;
+      --ink: #2e3538;
+      --muted: #5d6a70;
+      --line: rgba(255, 255, 255, 0.72);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: linear-gradient(160deg, var(--sky) 0%, var(--mint) 55%, var(--sun) 100%);
+    }
+
+    a { color: inherit; }
+
+    header {
+      min-height: 92vh;
+      display: grid;
+      align-items: center;
+      padding: 56px 24px 36px;
+    }
+
+    .hero {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr minmax(270px, 380px);
+      gap: 46px;
+      align-items: center;
+    }
+
+    h1 {
+      margin: 0;
+      color: white;
+      font-size: clamp(56px, 10vw, 112px);
+      line-height: 0.94;
+      letter-spacing: 0;
+      text-shadow: 0 8px 22px rgba(31, 78, 103, 0.24);
+    }
+
+    .tagline {
+      margin: 24px 0 0;
+      font-size: clamp(25px, 4vw, 42px);
+      line-height: 1.1;
+      font-weight: 900;
+      color: #464b47;
+    }
+
+    .summary {
+      max-width: 650px;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 19px;
+      line-height: 1.62;
+      font-weight: 650;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 56px;
+      padding: 0 26px;
+      border-radius: 8px;
+      border: 3px solid var(--line);
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 900;
+      background: var(--blue);
+      box-shadow: 0 10px 24px rgba(47, 111, 157, 0.22);
+    }
+
+    .button.secondary { background: var(--orange); }
+
+    .phone {
+      width: min(100%, 360px);
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 34px;
+      border: 10px solid rgba(255, 255, 255, 0.8);
+      background: white;
+      box-shadow: 0 28px 62px rgba(38, 72, 92, 0.28);
+    }
+
+    .phone img,
+    .screens img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    main {
+      background: white;
+    }
+
+    section {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      padding: 72px 24px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(34px, 6vw, 62px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 19px;
+      line-height: 1.62;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .feature {
+      padding: 24px;
+      border-radius: 8px;
+      background: #eef8fc;
+      border: 1px solid #d9edf5;
+    }
+
+    .feature h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-weight: 600;
+    }
+
+    .screens {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-top: 32px;
+      align-items: start;
+    }
+
+    .screens img {
+      border-radius: 8px;
+      box-shadow: 0 12px 28px rgba(33, 75, 98, 0.18);
+    }
+
+    footer {
+      padding: 34px 24px;
+      text-align: center;
+      color: white;
+      font-weight: 850;
+      background: var(--green);
+    }
+
+    footer a {
+      margin-left: 14px;
+      color: white;
+    }
+
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .phone {
+        width: min(100%, 310px);
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .screens {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <div>
+        <h1>Rope Drop Cut</h1>
+        <p class="tagline">Cut. Drop. Solve.</p>
+        <p class="summary">Swipe through ropes, use gravity and timing, avoid hazards, and guide every object into the basket or glowing goal.</p>
+        <div class="actions">
+          <a class="button" href="#screenshots">View Screenshots</a>
+          <a class="button secondary" href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+      <div class="phone">
+        <img src="AppStoreAssets/screenshots/iphone-6.9/01_rope_drop_cut_iphone-6_9.png" alt="Rope Drop Cut main menu">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Physics Puzzles With One Clean Swipe</h2>
+      <p class="lead">Each level starts with hanging balls, crates, ropes, traps, platforms, baskets, and moving targets. Plan the order, wait for the right swing, and cut at the perfect moment.</p>
+      <div class="features">
+        <div class="feature">
+          <h3>Swipe To Cut</h3>
+          <p>Simple rope slicing controls make every level quick to understand and satisfying to play.</p>
+        </div>
+        <div class="feature">
+          <h3>Gravity And Timing</h3>
+          <p>Objects swing, fall, bounce, and collide, so smart timing matters as much as the first cut.</p>
+        </div>
+        <div class="feature">
+          <h3>50 Levels</h3>
+          <p>Unlock new puzzles, earn stars, use hints, retry quickly, and keep progress saved on your device.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <h2>Game Screenshots</h2>
+      <p class="lead">Bright cartoon visuals, clear targets, readable controls, and playful hazards built for portrait play on iPhone and iPad.</p>
+      <div class="screens">
+        <img src="AppStoreAssets/screenshots/iphone-6.9/01_rope_drop_cut_iphone-6_9.png" alt="Rope Drop Cut main menu">
+        <img src="AppStoreAssets/screenshots/iphone-6.9/02_rope_drop_cut_iphone-6_9.png" alt="Rope Drop Cut level select">
+        <img src="AppStoreAssets/screenshots/iphone-6.9/03_rope_drop_cut_iphone-6_9.png" alt="Rope Drop Cut glowing goal puzzle">
+        <img src="AppStoreAssets/screenshots/iphone-6.9/04_rope_drop_cut_iphone-6_9.png" alt="Rope Drop Cut basket and electric trap level">
+        <img src="AppStoreAssets/screenshots/iphone-6.9/05_rope_drop_cut_iphone-6_9.png" alt="Rope Drop Cut retry popup">
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Rope Drop Cut</span>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+</body>
+</html>
